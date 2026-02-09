@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Day Love 🍫❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(45deg,#3b1d0f,#8b4513);
+  color:white;
+}
+
+/* pages */
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  transition:1s;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.2);
+}
+
+h1{margin-bottom:10px;font-size:30px;}
+p{margin-bottom:20px;font-size:17px;}
+
+button{
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:5px;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 5s linear infinite;
+  opacity:0.3;
+}
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* chocolate rain */
+.choco{
+  position:absolute;
+  top:-40px;
+  font-size:25px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+/* gift */
+.gift{
+  font-size:70px;
+  animation:shake 2s infinite;
+}
+@keyframes shake{
+  25%{transform:rotate(6deg);}
+  75%{transform:rotate(-6deg);}
+}
+
+/* no button */
+.no{
+  position:absolute;
+  background:black;
+  color:white;
+}
+.yes{
+  background:white;
+  color:#8b4513;
+}
+
+/* fireworks */
+.fire{
+  position:absolute;
+  font-size:25px;
+  animation:boom 1s ease forwards;
+}
+@keyframes boom{
+  to{transform:translateY(-150px) scale(2);opacity:0;}
+}
+
+/* game items */
+.item{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <div>
+    <h1>Happy Chocolate Day 🍫❤️</h1>
+    <p>I planned something sweet for the sweetest person in my life 💕</p>
+    <button onclick="next(1)">Begin ▶</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="p2">
+  <div>
+    <h1>A Little Sweetness For You 🍫</h1>
+    <p>Sweet like chocolate, precious like you ❤️</p>
+    <button onclick="rain()">Chocolate Rain 🍫</button>
+    <br><br>
+    <button onclick="next(2)">Next ▶</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="p3">
+  <div>
+    <h1>Your Special Surprise 🎁</h1>
+    <div class="gift">🎁</div>
+    <p>Inside this gift is my heart, waiting for you ❤️</p>
+    <button onclick="next(3)">Open ▶</button>
+  </div>
+</div>
+
+<!-- PAGE 4 PROPOSAL -->
+<div class="page hidden" id="p4">
+  <div>
+    <h1>Will You Walk With Me Forever? 💍❤️</h1>
+    <button class="yes" onclick="accept()">Yes 💖</button>
+    <button class="no" onmouseover="run()">No 😜</button>
+  </div>
+</div>
+
+<!-- PAGE 5 GAME -->
+<div class="page hidden" id="p5">
+  <div>
+    <h1>Collect My Love & Chocolates 🍫💖</h1>
+    <h2 id="score">0 / 7</h2>
+  </div>
+</div>
+
+<script>
+
+/* page change */
+function next(n){
+  document.getElementById("p"+n).classList.add("hidden");
+  document.getElementById("p"+(n+1)).classList.remove("hidden");
+}
+
+/* floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.innerHTML="💖";
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},500);
+
+/* chocolate rain */
+function rain(){
+  for(let i=0;i<15;i++){
+    const c=document.createElement("div");
+    c.innerHTML="🍫";
+    c.className="choco";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+/* no run */
+function run(){
+  const b=document.querySelector(".no");
+  b.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+}
+
+/* accept */
+function accept(){
+  for(let i=0;i<10;i++){
+    const f=document.createElement("div");
+    f.innerHTML="🎆";
+    f.className="fire";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+  setTimeout(startGame,2000);
+}
+
+/* GAME */
+let count=0;
+function startGame(){
+  next(4);
+  spawn();
+}
+
+function spawn(){
+  const it=document.createElement("div");
+  it.innerHTML=Math.random()>0.5?"💖":"🍫";
+  it.className="item";
+  it.style.left=Math.random()*90+"vw";
+  it.style.top=Math.random()*80+"vh";
+  document.body.appendChild(it);
+
+  it.onclick=()=>{
+    it.remove();
+    count++;
+    document.getElementById("score").innerText=count+" / 7";
+    if(count<7) spawn();
+    else win();
+  }
+}
+
+function win(){
+  document.getElementById("p5").innerHTML=
+  "<h1>🏆 You Win My Heart Forever ❤️</h1>";
+}
+
+</script>
+
+</body>
+</html>
