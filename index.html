@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chocolate Day Love 🍫❤️</title>
+<title>Chocolate Day 🍫❤️</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
@@ -36,19 +36,37 @@ body{
   transform:scale(1.2);
 }
 
-h1{margin-bottom:10px;font-size:30px;}
-p{margin-bottom:20px;font-size:17px;}
+/* BIG CHOCOLATE TEXT */
+h1{
+  font-size:42px;
+  margin-bottom:15px;
+  background:linear-gradient(180deg,#fff,#ffd1a3,#8b4513);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
 
+p{
+  font-size:20px;
+  margin-bottom:20px;
+  color:#ffe9d6;
+}
+
+/* buttons */
 button{
-  padding:10px 22px;
+  padding:12px 25px;
   border:none;
-  border-radius:25px;
+  border-radius:30px;
   cursor:pointer;
   font-weight:bold;
   margin:5px;
+  font-size:16px;
 }
 
-/* hearts */
+.yes{background:white;color:#8b4513;}
+.no{background:black;color:white;position:absolute;}
+
+/* floating hearts */
 .heart{
   position:absolute;
   font-size:22px;
@@ -73,23 +91,12 @@ button{
 
 /* gift */
 .gift{
-  font-size:70px;
+  font-size:80px;
   animation:shake 2s infinite;
 }
 @keyframes shake{
   25%{transform:rotate(6deg);}
   75%{transform:rotate(-6deg);}
-}
-
-/* no button */
-.no{
-  position:absolute;
-  background:black;
-  color:white;
-}
-.yes{
-  background:white;
-  color:#8b4513;
 }
 
 /* fireworks */
@@ -102,11 +109,15 @@ button{
   to{transform:translateY(-150px) scale(2);opacity:0;}
 }
 
-/* game items */
+/* game */
 .item{
   position:absolute;
   font-size:30px;
   cursor:pointer;
+}
+
+@media(max-width:480px){
+  h1{font-size:30px;}
 }
 
 </style>
@@ -118,16 +129,16 @@ button{
 <div class="page" id="p1">
   <div>
     <h1>Happy Chocolate Day 🍫❤️</h1>
-    <p>I planned something sweet for the sweetest person in my life 💕</p>
-    <button onclick="next(1)">Begin ▶</button>
+    <p>I prepared something special for the most special person 💕</p>
+    <button onclick="next(1)">Enter ▶</button>
   </div>
 </div>
 
 <!-- PAGE 2 -->
 <div class="page hidden" id="p2">
   <div>
-    <h1>A Little Sweetness For You 🍫</h1>
-    <p>Sweet like chocolate, precious like you ❤️</p>
+    <h1>A Sweet Moment For You 🍫</h1>
+    <p>Sweet like chocolate, priceless like you ❤️</p>
     <button onclick="rain()">Chocolate Rain 🍫</button>
     <br><br>
     <button onclick="next(2)">Next ▶</button>
@@ -137,39 +148,39 @@ button{
 <!-- PAGE 3 -->
 <div class="page hidden" id="p3">
   <div>
-    <h1>Your Special Surprise 🎁</h1>
+    <h1>Your Heart Gift 🎁</h1>
     <div class="gift">🎁</div>
-    <p>Inside this gift is my heart, waiting for you ❤️</p>
+    <p>Inside this box lives my forever ❤️</p>
     <button onclick="next(3)">Open ▶</button>
   </div>
 </div>
 
-<!-- PAGE 4 PROPOSAL -->
+<!-- PAGE 4 -->
 <div class="page hidden" id="p4">
   <div>
-    <h1>Will You Walk With Me Forever? 💍❤️</h1>
-    <button class="yes" onclick="accept()">Yes 💖</button>
+    <h1>Will You Stay With Me Forever? 💍</h1>
+    <button class="yes" onclick="accept()">Yes ❤️</button>
     <button class="no" onmouseover="run()">No 😜</button>
   </div>
 </div>
 
-<!-- PAGE 5 GAME -->
+<!-- PAGE 5 -->
 <div class="page hidden" id="p5">
   <div>
-    <h1>Collect My Love & Chocolates 🍫💖</h1>
+    <h1>Catch My Love & Chocolates 🍫💖</h1>
     <h2 id="score">0 / 7</h2>
   </div>
 </div>
 
 <script>
 
-/* page change */
+/* change page */
 function next(n){
   document.getElementById("p"+n).classList.add("hidden");
   document.getElementById("p"+(n+1)).classList.remove("hidden");
 }
 
-/* floating hearts */
+/* hearts */
 setInterval(()=>{
   const h=document.createElement("div");
   h.innerHTML="💖";
@@ -179,7 +190,7 @@ setInterval(()=>{
   setTimeout(()=>h.remove(),5000);
 },500);
 
-/* chocolate rain */
+/* rain */
 function rain(){
   for(let i=0;i<15;i++){
     const c=document.createElement("div");
@@ -212,7 +223,7 @@ function accept(){
   setTimeout(startGame,2000);
 }
 
-/* GAME */
+/* game */
 let count=0;
 function startGame(){
   next(4);
@@ -238,7 +249,7 @@ function spawn(){
 
 function win(){
   document.getElementById("p5").innerHTML=
-  "<h1>🏆 You Win My Heart Forever ❤️</h1>";
+  "<h1>🏆 Forever Yours, My Love ❤️</h1>";
 }
 
 </script>
